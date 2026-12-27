@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageTurn | Library Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">P</span><div>PageTurn<small>LIBRARY SPACE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+    <a class="nav-item" href="#catalog">▤ <span>Book catalogue</span></a>
+    <a class="nav-item" href="#loans">⇄ <span>Issue & returns</span></a>
+    <div class="sidebar-bottom"><div class="avatar">LA</div><div><b>Library Admin</b><small>Administrator</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">LIBRARY MANAGEMENT</span><h1>Good day, Admin <span>✦</span></h1><p>Here's what's happening in your library today.</p></div><div class="today" id="today"></div></header>
+
+    <section class="stats" id="dashboard">
+      <article class="stat-card"><div class="stat-top"><span>Total titles</span><span class="stat-icon purple">▤</span></div><strong id="totalBooks">—</strong><small>Books in your catalogue</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Available copies</span><span class="stat-icon green">✓</span></div><strong id="availableBooks">—</strong><small>Ready to be borrowed</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Currently issued</span><span class="stat-icon orange">⇄</span></div><strong id="issuedBooks">—</strong><small>With library members</small></article>
+    </section>
+
+    <section class="panel" id="catalog">
+      <div class="panel-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Book catalogue</h2><p>Manage, search and organise your library books.</p></div><button class="primary" id="addBtn">＋ Add a book</button></div>
+      <div class="toolbar"><label class="search">⌕ <input id="search" placeholder="Search title, author or ISBN..."></label><span id="bookCount" class="muted"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>ISBN</th><th>CATEGORY</th><th>AVAILABLE</th><th>ACTIONS</th></tr></thead><tbody id="booksBody"><tr><td colspan="5">Loading books...</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel loans-panel" id="loans">
+      <div class="panel-heading"><div><span class="eyebrow">CIRCULATION</span><h2>Recent issue activity</h2><p>Track books borrowed by library members.</p></div><button class="secondary" id="refreshLoans">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>MEMBER</th><th>ISSUED ON</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="loansBody"><tr><td colspan="5">Loading activity...</td></tr></tbody></table></div>
+    </section>
+    <footer>PageTurn Library · Built with Nginx, Python Flask, MySQL & Docker</footer>
+  </main>
+
+  <dialog id="bookDialog">
+    <form id="bookForm" class="dialog-form">
+      <div class="dialog-head"><div><span class="eyebrow">CATALOGUE</span><h2 id="dialogTitle">Add a book</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <input type="hidden" id="bookId">
+      <label>Book title<input id="title" required maxlength="200" placeholder="e.g. The Design of Everyday Things"></label>
+      <label>Author<input id="author" required maxlength="150" placeholder="Author name"></label>
+      <div class="form-row"><label>ISBN<input id="isbn" placeholder="ISBN number"></label><label>Category<input id="category" placeholder="Technology"></label></div>
+      <label>Total copies<input id="copies" type="number" min="1" value="1" required></label>
+      <p class="form-error" id="formError"></p>
+      <button class="primary full" type="submit">Save book</button>
+    </form>
+  </dialog>
+
+  <dialog id="issueDialog">
+    <form id="issueForm" class="dialog-form">
+      <div class="dialog-head"><div><span class="eyebrow">CIRCULATION</span><h2>Issue this book</h2></div><button type="button" class="close" id="closeIssue">×</button></div>
+      <input type="hidden" id="issueBookId">
+      <p id="issueBookTitle" class="muted"></p>
+      <label>Member / borrower name<input id="borrower" required placeholder="Enter member name"></label>
+      <p class="form-error" id="issueError"></p>
+      <button class="primary full" type="submit">Confirm issue</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
